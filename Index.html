@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boulay Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --charcoal: #1A1A1A;
+    --sand: #FDFBF7;
+    --terra: #E89B74;
+    --terra-dark: #C47A52;
+    --muted: #888780;
+    --light-bg: #F5F3EF;
+    --border: rgba(0,0,0,0.08);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--sand);
+    color: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(253,251,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--charcoal); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.02em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-btn {
+    font-family: var(--font-body); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.06em; background: var(--charcoal); color: var(--sand);
+    border: none; padding: 10px 22px; border-radius: 40px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-btn:hover { background: var(--terra-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 120px 48px 80px; text-align: center;
+    background: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,155,116,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,155,116,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(48px, 7vw, 86px);
+    font-weight: 400; color: var(--sand); line-height: 1.1;
+    margin-bottom: 24px; max-width: 800px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--terra); }
+  .hero-sub {
+    font-size: 16px; font-weight: 300; color: rgba(253,251,247,0.6);
+    line-height: 1.75; max-width: 480px; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; align-items: center; justify-content: center;
+    opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .btn-primary {
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    background: var(--terra); color: var(--charcoal);
+    border: none; padding: 14px 32px; border-radius: 40px; cursor: pointer;
+    letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terra-dark); color: var(--sand); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: var(--font-body); font-size: 13px; font-weight: 400;
+    background: transparent; color: rgba(253,251,247,0.6);
+    border: 1px solid rgba(253,251,247,0.2); padding: 14px 32px;
+    border-radius: 40px; cursor: pointer; letter-spacing: 0.03em;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(253,251,247,0.5); color: var(--sand); }
+  .hero-note { font-size: 12px; color: rgba(253,251,247,0.3); margin-top: 16px;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards; }
+
+  /* CLIENTS STRIP */
+  .clients-strip {
+    background: var(--light-bg); padding: 28px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .clients-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 40px; }
+  .clients-label { font-size: 10px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+  .clients-divider { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+  .clients-list { display: flex; gap: 36px; flex-wrap: wrap; }
+  .client-name { font-size: 13px; font-weight: 500; color: var(--charcoal); letter-spacing: 0.04em; }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--terra); margin-bottom: 20px;
+  }
+  section h2 {
+    font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; line-height: 1.2; color: var(--charcoal); margin-bottom: 16px;
+  }
+  section h2 em { font-style: italic; }
+  .section-lead { font-size: 16px; font-weight: 300; color: var(--muted); line-height: 1.75; max-width: 540px; }
+
+  /* SERVICES */
+  .services-bg { background: var(--charcoal); }
+  .services-bg .section-eyebrow { color: var(--terra); }
+  .services-bg h2 { color: var(--sand); }
+  .services-bg .section-lead { color: rgba(253,251,247,0.5); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; }
+  .service-card {
+    background: rgba(255,255,255,0.04); padding: 36px 28px;
+    border: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.07); }
+  .service-num {
+    font-family: var(--font-display); font-size: 48px; font-weight: 400;
+    color: rgba(255,255,255,0.06); position: absolute; top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .service-tag-pill {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(232,155,116,0.15); color: var(--terra);
+    padding: 4px 12px; border-radius: 40px; margin-bottom: 20px;
+  }
+  .service-card h3 { font-size: 18px; font-weight: 500; color: var(--sand); margin-bottom: 12px; }
+  .service-card p { font-size: 14px; font-weight: 300; color: rgba(253,251,247,0.5); line-height: 1.7; margin-bottom: 20px; }
+  .service-price { font-size: 12px; color: rgba(253,251,247,0.3); }
+
+  /* WHY */
+  .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
+  .why-left h3 {
+    font-family: var(--font-display); font-size: 28px; font-weight: 400;
+    font-style: italic; color: var(--charcoal); line-height: 1.4; margin-bottom: 24px;
+  }
+  .why-left p { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .why-right { display: flex; flex-direction: column; gap: 0; }
+  .why-item { padding: 24px 0; border-top: 1px solid var(--border); display: flex; gap: 20px; }
+  .why-item:last-child { border-bottom: 1px solid var(--border); }
+  .why-num { font-family: var(--font-display); font-size: 20px; color: var(--terra); flex-shrink: 0; padding-top: 2px; }
+  .why-item h4 { font-size: 14px; font-weight: 500; color: var(--charcoal); margin-bottom: 6px; }
+  .why-item p { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+  /* PROCESS */
+  .process-bg { background: var(--light-bg); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border: 1px solid var(--border); }
+  .process-step { padding: 32px 24px; border-right: 1px solid var(--border); }
+  .process-step:last-child { border-right: none; }
+  .step-num { font-family: var(--font-display); font-size: 36px; font-weight: 400; color: var(--terra); opacity: 0.5; margin-bottom: 16px; }
+  .process-step h3 { font-size: 14px; font-weight: 500; color: var(--charcoal); margin-bottom: 8px; }
+  .process-step p { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--charcoal); padding: 120px 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(232,155,116,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400; color: var(--sand); margin-bottom: 16px; line-height: 1.2;
+    position: relative;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--terra); }
+  .cta-section p { font-size: 15px; font-weight: 300; color: rgba(253,251,247,0.5); margin-bottom: 36px; line-height: 1.7; position: relative; }
+  .cta-note { font-size: 12px; color: rgba(253,251,247,0.25); margin-top: 16px; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--sand);
+  }
+  .footer-logo { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--charcoal); }
+  .footer-right { display: flex; gap: 32px; align-items: center; }
+  .footer-right a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-right a:hover { color: var(--charcoal); }
+  .footer-copy { font-size: 11px; color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-actions { flex-direction: column; }
+    section { padding: 72px 24px; }
+    .clients-strip { padding: 20px 24px; }
+    .clients-inner { flex-wrap: wrap; gap: 16px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .why-layout { grid-template-columns: 1fr; gap: 40px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-step:nth-child(2) { border-right: none; }
+    .process-step { border-bottom: 1px solid var(--border); }
+    .process-step:last-child { border-bottom: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-right { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Boulay Partners</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why us</a></li>
+    <li><a href="#process">How it works</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a call</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Business Growth Consultancy</p>
+  <h1>Your business is growing.<br><em>Let's make sure it keeps going.</em></h1>
+  <p class="hero-sub">Boulay Partners works alongside established businesses to identify what's holding growth back — and build a clear path forward.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#contact">Book a free consultation</a>
+    <a class="btn-ghost" href="#services">See how we work</a>
+  </div>
+  <p class="hero-note">No commitment. 30 minutes. Real insights.</p>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients-strip">
+  <div class="clients-inner">
+    <span class="clients-label">Businesses we've worked with</span>
+    <div class="clients-divider"></div>
+    <div class="clients-list">
+      <span class="client-name">Blue Room BK</span>
+      <span class="client-name">VStyles Salon</span>
+      <span class="client-name">Sak Naturel</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">What we offer</p>
+    <h2 class="reveal">Growth looks different<br>for every business.</h2>
+    <p class="section-lead reveal">We offer three ways to work together — from a focused one-time audit to an ongoing monthly partnership.</p>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-tag-pill">One-time</div>
+        <h3>Growth Audit</h3>
+        <p>A deep diagnostic of where your business stands today. We identify gaps, opportunities, and the fastest path to your next stage of growth.</p>
+        <span class="service-price">Fixed project fee</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-tag-pill">Project-based</div>
+        <h3>Strategy Sprint</h3>
+        <p>A focused 30–90 day engagement around a specific challenge — a new market, a revenue plateau, a launch, or a conversion problem.</p>
+        <span class="service-price">Scoped to your needs</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-tag-pill">Retainer</div>
+        <h3>Growth Partner</h3>
+        <p>An ongoing monthly partnership. We stay in your corner — tracking progress, adjusting strategy, and making sure momentum doesn't stall.</p>
+        <span class="service-price">Monthly engagement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Why Boulay Partners</p>
+    <h2 class="reveal">We don't hand you a report<br><em>and leave.</em></h2>
+    <div class="why-layout">
+      <div class="why-left reveal">
+        <h3>"Most consultants deliver a deck. We stay until we see real movement."</h3>
+        <p>We've worked with consumer-facing businesses across Brooklyn — nightlife, beauty, retail, wellness. We understand how these businesses live and die by reputation, foot traffic, and word of mouth.</p>
+        <p>That means our strategies aren't theoretical. They're built for your real-world constraints, your team, and your customers.</p>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-item">
+          <span class="why-num">01</span>
+          <div>
+            <h4>People-first approach</h4>
+            <p>We work with your people, not around them. Your team's buy-in is part of the strategy.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">02</span>
+          <div>
+            <h4>Measurable outcomes</h4>
+            <p>Every engagement starts with clear goals and ends with numbers you can point to.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">03</span>
+          <div>
+            <h4>No cookie-cutter plans</h4>
+            <p>Your growth strategy is built from scratch — based on your business, your customers, and your market.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-num">04</span>
+          <div>
+            <h4>We stay involved</h4>
+            <p>We don't disappear after delivery. We track, adjust, and push until the work is actually working.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">How it works</p>
+    <h2 class="reveal">Simple process.<br><em>Real results.</em></h2>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Free consultation</h3>
+        <p>We learn your business, your goals, and what's currently getting in the way.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Custom strategy</h3>
+        <p>We map out a clear, tailored growth plan with priorities and realistic timelines.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Execute together</h3>
+        <p>We work alongside you to implement — not just advise from the sidelines.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Track & adjust</h3>
+        <p>We measure what's working and continuously refine the plan as your business moves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to grow?</h2>
+  <p>Book a free 30-minute consultation. No pitch, no pressure —<br>just an honest conversation about your business.</p>
+  <a class="btn-primary" href="https://calendly.com" target="_blank">Book a free consultation</a>
+  <p class="cta-note">Replace the link above with your Calendly URL</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Boulay Partners</span>
+  <div class="footer-right">
+    <a href="mailto:hello@boulaypartners.com">hello@boulaypartners.com</a>
+    <a href="#services">Services</a>
+    <a href="#process">How it works</a>
+  </div>
+  <span class="footer-copy">© 2026 Boulay Partners</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
